@@ -1,0 +1,91 @@
+/* Legacy Reels: small helpers. The site works without this file; these
+   are conveniences layered on top.
+   1. Menu button on small screens
+   2. Text-size buttons (remembered on this device only)
+   3. Videos that load only when someone presses play
+   4. Draft forms that are not connected yet */
+
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  /* 1. MENU ---------------------------------------------------------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("is-open", !open);
+    });
+  }
+
+  /* 2. TEXT SIZE ----------------------------------------------------- */
+  var sizes = ["default", "large", "larger"];
+  function applySize(size) {
+    if (size === "default") root.removeAttribute("data-text");
+    else root.setAttribute("data-text", size);
+    document.querySelectorAll("[data-text-size]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-text-size") === size));
+    });
+  }
+  var saved = "default";
+  try { saved = localStorage.getItem("lr-text-size") || "default"; } catch (e) {}
+  if (sizes.indexOf(saved) === -1) saved = "default";
+  applySize(saved);
+  document.querySelectorAll("[data-text-size]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var size = b.getAttribute("data-text-size");
+      applySize(size);
+      try { localStorage.setItem("lr-text-size", size); } catch (e) {}
+    });
+  });
+
+  /* 3. CLICK-TO-PLAY VIDEO -------------------------------------------
+     Each video starts as a still image and a Play button. Nothing loads
+     from Vimeo until someone presses Play, which keeps pages fast on
+     hospital Wi-Fi and means no third party sees a visitor who never plays.
+     To connect a film: put its Vimeo number in data-vimeo-id. */
+  document.querySelectorAll(".video").forEach(function (box) {
+    var btn = box.querySelector(".video__play");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var id = box.getAttribute("data-vimeo-id");
+      if (!id) {
+        if (!box.querySelector(".video__notice")) {
+          var p = document.createElement("p");
+          p.className = "video__notice";
+          p.setAttribute("role", "status");
+          p.textContent = "Draft: this film is not connected yet. Add its Vimeo number to data-vimeo-id.";
+          box.appendChild(p);
+        }
+        return;
+      }
+      var frame = document.createElement("iframe");
+      frame.src = "https://player.vimeo.com/video/" + encodeURIComponent(id) +
+        "?autoplay=1&dnt=1&texttrack=en&title=0&byline=0&portrait=0";
+      frame.title = box.getAttribute("data-title") || "Film";
+      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      box.innerHTML = "";
+      box.appendChild(frame);
+      frame.focus();
+    });
+  });
+
+  /* 4. DRAFT FORMS ---------------------------------------------------
+     Until a form service is chosen, forms show a note instead of sending.
+     When you connect one, set the form's action to the service's address
+     and remove data-draft="true". */
+  document.querySelectorAll('form[data-draft="true"]').forEach(function (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var status = form.querySelector(".form-status");
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Draft: this form is not connected yet, so nothing was sent.";
+        status.focus();
+      }
+    });
+  });
+})();
