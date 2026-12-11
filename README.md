@@ -62,6 +62,7 @@ To update later: open the file on GitHub, click the pencil icon, edit, **Commit 
 ## Design notes
 
 - Body text is 20px by default, with buttons for 22px and 24px. All spacing scales with it.
+- Palette ("Evergreen"): deep pine, sage, soft stone, with coral as the accent. Coral always carries dark text, never white.
 - Colours meet WCAG 2.2 AA contrast in light and dark mode. If you change a colour at the top of `style.css`, check it at webaim.org/resources/contrastchecker (aim for 4.5:1 or higher against the background).
-- Fonts: Source Serif 4 for headings, Atkinson Hyperlegible for reading. Atkinson was designed by the Braille Institute for low-vision readers.
+- Fonts: Fraunces for headings (a soft, contemporary serif), Atkinson Hyperlegible for reading. Atkinson was designed by the Braille Institute for low-vision readers.
 - Videos never autoplay and load nothing from Vimeo until someone presses Play.

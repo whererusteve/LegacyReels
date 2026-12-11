@@ -14,7 +14,7 @@ Avoid funeral clichés (doves, sunsets, candles, lilies, sepia). Real hands, fac
 | `tier-voice.jpg` | 3:2 | 1800 x 1200 | hands holding a few old family photographs at a kitchen table | index.html, packages.html |
 | `tier-studio.jpg` | 3:2 | 1800 x 1200 | a simple, softly lit studio set: one comfortable chair, a small camera, a lamp | index.html, packages.html |
 | `tier-home.jpg` | 3:2 | 1800 x 1200 | a lived-in living room with keepsakes on a shelf, window light | index.html, packages.html |
-| `home-hero.jpg` | 16:9 | 2400 x 1350 | a storyteller at home by a window, mid-sentence, warm natural light; ideally a still from a real film | index.html |
+| `home-hero.jpg` | 4:5 | 1200 x 1500 | a storyteller at home by a window, mid-sentence, warm natural light; ideally a still from a real film. Portrait shape: the top is cropped into an arch | index.html |
 | `home-sample-poster.jpg` | 16:9 | 1920 x 1080 (a still from the film) | a still from the sample clip (your grandmother's film, with family permission) | index.html |
 | `home-receive.jpg` | 4:3 | 1600 x 1200 | the physical keepsake: a USB in a simple case beside a printed card on a wooden table | index.html |
 | `home-steve.jpg` | 4:5 | 1200 x 1500 | Steve with small, quiet sound gear, in a home setting rather than a film set | index.html |
