@@ -222,6 +222,7 @@ img { max-width: 100%; height: auto; display: block; }
 .nav a { color: var(--ink); text-decoration: none; display: inline-block; padding: 0.45rem 0; font-weight: 700; }
 .nav a:hover { color: var(--link); text-decoration: underline; }
 .nav a[aria-current] { color: var(--link); text-decoration: underline; text-decoration-thickness: 0.14em; text-decoration-color: var(--accent); }
+.nav a.btn[aria-current] { color: var(--on-primary); text-decoration: none; }
 .nav .btn { color: var(--on-primary); padding: 0.6rem 1.2rem; }
 .nav .btn:hover { color: var(--on-primary); text-decoration: none; }
 

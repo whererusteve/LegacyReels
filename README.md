@@ -13,36 +13,38 @@ Plain HTML and CSS. No build tools, no database. Every page is a single file you
 | `images/` | Placeholder photos. See `IMAGES.md` for what each should show and how to swap them. |
 | `IMAGES.md` | The image list. |
 
-## How to write copy into a page
+## How copy gets onto the site
 
-1. Open a page (for example `about.html`) in a text editor. VS Code is free and colour-codes HTML, which makes it much easier to read.
-2. Search for `copy-note`. Each one is a dashed "Steve writes" box. It tells you the purpose, the reader's question, and a rough word count.
-3. Replace the whole `<div class="copy-note" ...> ... </div>` with your text in paragraph tags:
+This GitHub repository is the master copy of the site. Don't upload files from an older folder on your computer: the web uploader can't delete files, so old versions creep back in.
 
-```html
-<p>Your first paragraph.</p>
-<p>Your second paragraph.</p>
-```
-
-4. Grey bracketed text like `[Tier 1 name]` is a placeholder for a short phrase. Replace the whole `<span class="ph">[...]</span>` with your words.
+1. Steve writes in the Google Doc "Legacy Reels: launch copy".
+2. Claude reads it, gives feedback, puts the text into the HTML files and pushes the change here.
+3. GitHub Pages republishes the site within a minute or two. Check it in the browser.
 
 **What's happening here:** HTML is just text wrapped in labels called tags. `<p>` starts a paragraph and `</p>` ends it. `<h2>` is a section heading. The tags tell the browser (and screen readers) what each piece of text *is*; the CSS file decides how it *looks*. That separation is why you can rewrite every word without touching the design.
+
+## Parked pages
+
+Pages that aren't part of the first launch live in the `_parked/` folder: Stories, FAQ, Gift certificates, the four care sub-pages, the five guides and Resources, Terms and Accessibility. They keep their "Steve writes" boxes and nobody can reach them.
+
+**What's happening here:** GitHub Pages skips any folder whose name starts with an underscore, so files in `_parked/` stay in the repository but are never published. To bring a page back, move it out of `_parked/` into the main folder and add it to the menu and footer.
 
 ## Things that repeat on every page
 
 The header, phone line and footer are copied into every page. If you change the phone number, menu or footer, change it in every `.html` file. In VS Code: **Edit > Replace in Files** does all of them at once. (When the site moves to WordPress, these become one shared template.)
 
-To find them: search for `[Phone number]`, `tel:+16045550100`, and `[email address]`.
+To find them: search for `604-935-6860`, `tel:+16049356860`, and `steve@steveandrews.media`.
 
 ## Before launch checklist
 
 - [ ] Delete the draft banner (search `DRAFT banner` in each page) and the `/* 5. DRAFT-ONLY STYLES */` block at the end of `style.css` once no notes remain
 - [ ] Replace every `copy-note` and `[placeholder]`
 - [ ] Real photos in `images/`, with real `alt` text
-- [ ] Connect the two forms (`contact.html`, `care-talks.html`) to a form service: set `action="..."` and remove `data-draft="true"`
-- [ ] Add each film's Vimeo number to `data-vimeo-id=""`, and upload captions to Vimeo
+- [ ] Connect the contact form (`contact.html`) to a form service: set `action="..."` and remove `data-draft="true"`
+- [ ] Check captions on the Jancis Andrews film on YouTube, and add a transcript to the home page
 - [ ] Add the domain to the `canonical` line in each page head
-- [ ] Lawyer review of `privacy.html` and `terms.html`
+- [ ] Lawyer review of `privacy.html` (and `terms.html` before taking payment online)
+- [ ] Delete the "Before launch" note on `privacy.html` after the review
 - [ ] Run each page through WAVE (wave.webaim.org) for an accessibility check
 
 ## Putting it online with GitHub Pages (free)

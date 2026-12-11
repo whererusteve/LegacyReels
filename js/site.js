@@ -43,29 +43,41 @@
 
   /* 3. CLICK-TO-PLAY VIDEO -------------------------------------------
      Each video starts as a still image and a Play button. Nothing loads
-     from Vimeo until someone presses Play, which keeps pages fast on
-     hospital Wi-Fi and means no third party sees a visitor who never plays.
-     To connect a film: put its Vimeo number in data-vimeo-id. */
+     from YouTube or Vimeo until someone presses Play, which keeps pages
+     fast on hospital Wi-Fi and means no third party sees a visitor who
+     never plays.
+     To connect a film, give the video box ONE of these:
+       data-youtube-id="..."  the code after v= in a YouTube link
+       data-vimeo-id="..."    the number at the end of a Vimeo link
+     YouTube films use youtube-nocookie.com, YouTube's privacy-enhanced
+     player, which sets no cookies until the film plays. */
   document.querySelectorAll(".video").forEach(function (box) {
     var btn = box.querySelector(".video__play");
     if (!btn) return;
     btn.addEventListener("click", function () {
-      var id = box.getAttribute("data-vimeo-id");
-      if (!id) {
+      var yt = box.getAttribute("data-youtube-id");
+      var vimeo = box.getAttribute("data-vimeo-id");
+      if (!yt && !vimeo) {
         if (!box.querySelector(".video__notice")) {
           var p = document.createElement("p");
           p.className = "video__notice";
           p.setAttribute("role", "status");
-          p.textContent = "Draft: this film is not connected yet. Add its Vimeo number to data-vimeo-id.";
+          p.textContent = "Draft: this film is not connected yet. Add its YouTube code or Vimeo number.";
           box.appendChild(p);
         }
         return;
       }
       var frame = document.createElement("iframe");
-      frame.src = "https://player.vimeo.com/video/" + encodeURIComponent(id) +
-        "?autoplay=1&dnt=1&texttrack=en&title=0&byline=0&portrait=0";
+      if (yt) {
+        frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) +
+          "?autoplay=1&rel=0";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+      } else {
+        frame.src = "https://player.vimeo.com/video/" + encodeURIComponent(vimeo) +
+          "?autoplay=1&dnt=1&texttrack=en&title=0&byline=0&portrait=0";
+      }
       frame.title = box.getAttribute("data-title") || "Film";
-      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       frame.allowFullscreen = true;
       box.innerHTML = "";
       box.appendChild(frame);
