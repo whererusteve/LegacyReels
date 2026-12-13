@@ -44,6 +44,7 @@ To find them: search for `604-935-6860`, `tel:+16049356860`, and `steve@steveand
 - [ ] Check captions on the Jancis Andrews film on YouTube, and add a transcript to the home page
 - [ ] Add the domain to the `canonical` line in each page head
 - [ ] Lawyer review of `privacy.html` (and `terms.html` before taking payment online)
+- [ ] Remove the `<meta name="robots" content="noindex, nofollow">` line from every page (search `noindex`), so search engines can list the site
 - [ ] Delete the "Before launch" note on `privacy.html` after the review
 - [ ] Run each page through WAVE (wave.webaim.org) for an accessibility check
 
