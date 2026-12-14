@@ -1,11 +1,34 @@
 # Image list
 
-Every picture on the site is a placeholder right now. To swap one in:
+Some pictures on the site are still placeholders (see the list further down). To swap one in:
 
 1. Export your photo as a JPG at about the upload size below (long edge around 1800 to 2400 px).
 2. Compress it (squoosh.app is free) to roughly 200 to 400 KB.
 3. Give it **exactly** the same file name and drop it into the `images` folder, replacing the placeholder.
 4. Open the page's HTML, search for the file name, and rewrite its `alt="Placeholder: ..."` text to describe what your real photo shows. (Video poster images and tier-card images use `alt=""` on purpose, because the text next to them already says what they are.)
+
+## Privacy rule for real photos
+
+Every photo of a real person is altered before it goes in the `images` folder: faces are blurred, and so are faces inside family photographs, faces on camera screens, name badges, and anything with a name, address or phone number. Never put an original, unblurred photo in this repository (it is public). The footer on every page says that faces are blurred to protect the privacy of our storytellers, and the larger photos with blurred faces carry a short caption saying the same.
+
+Export at the size in the table below and keep each file under 250 KB.
+
+## Real photos now in use (December 2026)
+
+| File | Photo | What was altered |
+|---|---|---|
+| `home-hero.jpg` | hands pointing at an atlas, family photos on the table | cropped to hands only; burned-in subtitle cropped out |
+| `tier-voice.jpg` | old family photographs on a lace tablecloth | faces in every print blurred |
+| `tier-studio.jpg` | black-and-white studio interview, plain grey backdrop | face blurred |
+| `tier-home.jpg` | interview at home, keepsakes on a sideboard | face blurred; framed family portraits blurred |
+| `how-hero.jpg` | behind the scenes: storyteller in an armchair, camera on tripod | face blurred; face on the camera screen blurred |
+| `how-day.jpg` | interview at home, lapel microphone, lamp and plant | face blurred |
+| `care-hero.jpg` | empty care-home library | nothing (no people) |
+| `og-share.jpg` | hands on the atlas (link preview image) | prints at the edges blurred |
+| `ask-hero.jpg` (parked page) | storyteller gesturing with both hands | face blurred |
+| `res-photos.jpg` (parked page) | old family photographs on lace | faces in every print blurred |
+
+Still placeholders: `home-receive.jpg`, `home-steve.jpg`, `home-sample-poster.jpg`, `about-portrait.jpg`, `about-work.jpg`, and the parked-page images not listed above.
 
 Avoid funeral clichés (doves, sunsets, candles, lilies, sepia). Real hands, faces, objects and light in homes. Stills from actual films once they exist.
 
