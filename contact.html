@@ -57,8 +57,12 @@
 
 <section class="section section--tight">
   <div class="wrap split" style="align-items:start">
-    <form class="form" data-draft="true" action="#" method="post" novalidate>
-      <!-- Connect a form service later: set action to its address and remove data-draft="true". -->
+    <form class="form" data-formspree="true" action="https://formspree.io/f/xkjbbqnw" method="post" novalidate>
+      <!-- Sends through Formspree. Without JavaScript the browser posts the form normally. -->
+      <div class="field" style="position:absolute;left:-9999px" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
       <div class="field">
         <label for="name">Your name</label>
         <input type="text" id="name" name="name" autocomplete="name" required>

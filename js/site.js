@@ -85,6 +85,51 @@
     });
   });
 
+  /* 3b. CONTACT FORM (Formspree) -------------------------------------
+     What's happening here: when someone presses Send, we send the answers
+     to Formspree in the background (fetch) instead of leaving the page.
+     Formspree emails them to you. We then show a thank-you message on
+     this page, or an error that points to the phone number. */
+  document.querySelectorAll('form[data-formspree="true"]').forEach(function (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var status = form.querySelector(".form-status");
+      var button = form.querySelector('button[type="submit"]');
+      function show(msg) {
+        if (!status) return;
+        status.hidden = false;
+        status.textContent = msg;
+        status.focus();
+      }
+      // Basic check: every required box filled in
+      var missing = Array.prototype.filter.call(form.querySelectorAll("[required]"), function (el) {
+        return !el.value.trim();
+      });
+      if (missing.length) {
+        show("Please fill in your name, who the story is about, and how to reach you.");
+        missing[0].focus();
+        return;
+      }
+      if (button) { button.disabled = true; }
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      }).then(function (res) {
+        if (res.ok) {
+          form.reset();
+          show("Thank you. We have your message and will be in touch by the method you chose.");
+        } else {
+          show("Sorry, something went wrong and your message was not sent. Please call 604-935-6860 or email steve@steveandrews.media.");
+        }
+      }).catch(function () {
+        show("Sorry, we could not send your message. Please call 604-935-6860 or email steve@steveandrews.media.");
+      }).then(function () {
+        if (button) { button.disabled = false; }
+      });
+    });
+  });
+
   /* 4. DRAFT FORMS ---------------------------------------------------
      Until a form service is chosen, forms show a note instead of sending.
      When you connect one, set the form's action to the service's address
