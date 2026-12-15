@@ -9,7 +9,7 @@ Some pictures on the site are still placeholders (see the list further down). To
 
 ## Privacy rule for real photos
 
-Every photo of a real person is altered before it goes in the `images` folder: faces are blurred, and so are faces inside family photographs, faces on camera screens, name badges, and anything with a name, address or phone number. Never put an original, unblurred photo in this repository (it is public). The footer on every page says that faces are blurred to protect the privacy of our storytellers, and the larger photos with blurred faces carry a short caption saying the same.
+Every photo of a real person (other than Steve, and the sample film's own poster frame) is altered before it goes in the `images` folder: faces are blurred, and so are faces inside family photographs, faces on camera screens, name badges, and anything with a name, address or phone number. Never put an original, unblurred photo in this repository (it is public). The footer on every page says that faces are blurred to protect the privacy of our storytellers, and the larger photos with blurred faces carry a short caption saying the same.
 
 Export at the size in the table below and keep each file under 250 KB.
 
@@ -24,11 +24,16 @@ Export at the size in the table below and keep each file under 250 KB.
 | `how-hero.jpg` | behind the scenes: storyteller in an armchair, camera on tripod | face blurred; face on the camera screen blurred |
 | `how-day.jpg` | interview at home, lapel microphone, lamp and plant | face blurred |
 | `care-hero.jpg` | empty care-home library | nothing (no people) |
+| `home-sample-poster.jpg` | still from Jancis Andrews' film | not blurred: the film itself is shown with family permission |
+| `home-receive.jpg` | wooden USB keepsake on a table | engraved name removed; framed family photo blurred |
+| `home-steve.jpg` | Steve on the beach with kayaks | child's face blurred |
+| `about-portrait.jpg` | Steve in the mountains with headphones | nothing (Steve) |
+| `about-work.jpg` | behind the scenes: storyteller in an armchair, camera on tripod | face and camera screen blurred |
 | `og-share.jpg` | hands on the atlas (link preview image) | prints at the edges blurred |
 | `ask-hero.jpg` (parked page) | storyteller gesturing with both hands | face blurred |
 | `res-photos.jpg` (parked page) | old family photographs on lace | faces in every print blurred |
 
-Still placeholders: `home-receive.jpg`, `home-steve.jpg`, `home-sample-poster.jpg`, `about-portrait.jpg`, `about-work.jpg`, and the parked-page images not listed above.
+All photos on live pages are now real. Still placeholders: the parked-page images not listed above.
 
 Avoid funeral clichés (doves, sunsets, candles, lilies, sepia). Real hands, faces, objects and light in homes. Stills from actual films once they exist.
 
