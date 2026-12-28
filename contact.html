@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Start a conversation | Legacy Reels</title>
-<meta name="description" content="A free, no-obligation conversation about recording a life story.">
+<title>Book a 15-minute call | Legacy Reels</title>
+<meta name="description" content="Ask for a free 15-minute call about filming a life story. A few short questions, then we confirm a time.">
 <link rel="canonical" href="https://legacyreels.ca/contact.html">
 <meta property="og:url" content="https://legacyreels.ca/contact.html">
-<meta property="og:title" content="Start a conversation | Legacy Reels">
-<meta property="og:description" content="A free, no-obligation conversation about recording a life story.">
+<meta property="og:title" content="Book a 15-minute call | Legacy Reels">
+<meta property="og:description" content="Ask for a free 15-minute call about filming a life story. A few short questions, then we confirm a time.">
 <meta property="og:image" content="https://legacyreels.ca/images/og-share.jpg">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
@@ -34,10 +34,11 @@
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
         <li><a href="how-it-works.html">How it works</a></li>
-        <li><a href="packages.html">Packages and pricing</a></li>
+        <li><a href="for-families.html">For families</a></li>
+        <li><a href="packages.html">Packages</a></li>
         <li><a href="care-professionals.html">For care professionals</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a class="btn" href="contact.html" aria-current="page">Start a conversation</a></li>
+        <li><a class="btn" href="contact.html" aria-current="page">Book a call</a></li>
       </ul>
     </nav>
   </div>
@@ -48,8 +49,8 @@
 <section class="hero">
   <div class="wrap">
     
-    <h1>Start a conversation</h1>
-    <p class="lead">We invite you to give us a call for a no-obligation discussion about the process. Once you send a query, we will follow up, and then leave it to you to set a time to get in touch.</p>
+    <h1>Book a <span class="nowrap">15-minute</span> call</h1>
+    <p class="lead">Answer a few short questions so we know where you're starting from. We'll get back to you to confirm a time. The call is free, with no obligation.</p>
   </div>
 </section>
 
@@ -61,31 +62,53 @@
         <label for="website">Leave this field empty</label>
         <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
       </div>
+      <input type="hidden" name="_subject" value="Legacy Reels: call request">
       <div class="field">
         <label for="name">Your name</label>
-        <input type="text" id="name" name="name" autocomplete="name" required>
+        <input type="text" id="name" name="name" autocomplete="name" data-label="your name" required>
       </div>
       <div class="field">
-        <label for="about">Who the story is about, and your relationship
+        <label for="about">Whose story is it?
           <span class="hint">For example: "My dad, Frank."</span></label>
-        <input type="text" id="about" name="about" required>
+        <input type="text" id="about" name="about" data-label="whose story it is" required>
       </div>
+      <fieldset class="field" data-next-steps>
+        <legend>Where are you at?</legend>
+        <label class="choice"><input type="radio" name="stage" value="Just looking into it" data-next="We'll walk you through the process, the packages and the cost."> <span>I'm just looking into it</span></label>
+        <label class="choice"><input type="radio" name="stage" value="Not sure how to ask them" data-next="We'll talk through how to bring it up. You don't need a yes from them before we talk."> <span>I'd like to ask them, but I'm not sure how</span></label>
+        <label class="choice"><input type="radio" name="stage" value="They are thinking about it" data-next="We can answer their questions too. They're welcome to join the call."> <span>I've asked, and they're thinking about it</span></label>
+        <label class="choice"><input type="radio" name="stage" value="They said yes" data-next="We'll talk about dates, photos and which film suits them."> <span>They've said yes</span></label>
+        <label class="choice"><input type="radio" name="stage" value="My own story" data-next="We'll talk about what you'd like to tell, and how you'd like to tell it."> <span>It's my own story</span></label>
+        <label class="choice"><input type="radio" name="stage" value="Care professional" data-next="We'll explain how we work with families. Please leave out names and details unless the family has agreed."> <span>I'm a care professional</span></label>
+        <p class="next-step" role="status"></p>
+      </fieldset>
       <fieldset class="field">
-        <legend>Best way to reach you</legend>
-        <label class="choice"><input type="radio" id="reach-phone" name="reach" value="phone"> Phone</label>
-        <label class="choice"><input type="radio" id="reach-email" name="reach" value="email"> Email</label>
-        <label class="choice"><input type="radio" id="reach-text" name="reach" value="text"> Text message</label>
+        <legend>Which film are you leaning toward?</legend>
+        <label class="choice"><input type="radio" name="package" value="Not sure yet" checked> <span>I'm not sure yet</span></label>
+        <label class="choice"><input type="radio" name="package" value="Recall"> <span>Recall: a phone interview set to photos, $1,000</span></label>
+        <label class="choice"><input type="radio" name="package" value="Reminisce"> <span>Reminisce: filmed at our pop-up studio, $1,700</span></label>
+        <label class="choice"><input type="radio" name="package" value="Memoir"> <span>Memoir: filmed at home, with family, $3,550</span></label>
       </fieldset>
       <div class="field">
-        <label for="contact">Phone number or email</label>
-        <input type="text" id="contact" name="contact" required>
+        <label for="call-times">When could we call?
+          <span class="hint">Give us two or three times. For example: "Tuesday morning, or Saturday after 10."</span></label>
+        <input type="text" id="call-times" name="call_times" data-label="when we could call" required>
       </div>
       <div class="field">
-        <label for="timing">Anything about timing we should know <span class="optional">(optional)</span>
-          <span class="hint">We respect your privacy and ask that you don't include medical details in the query.</span></label>
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" data-label="your phone number" required>
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="optional">(optional)</span>
+          <span class="hint">If you'd rather we confirm the time by email.</span></label>
+        <input type="email" id="email" name="email" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="timing">Is there a date, or anything else, we should know about? <span class="optional">(optional)</span>
+          <span class="hint">A birthday or a family visit, for example. We respect your privacy and ask that you don't include medical details.</span></label>
         <textarea id="timing" name="timing"></textarea>
       </div>
-      <button class="btn" type="submit">Send</button>
+      <button class="btn" type="submit">Ask for a call</button>
       <p class="form-status" role="status" tabindex="-1" hidden></p>
     </form>
     <aside class="stack" aria-label="Other ways to reach us">
@@ -120,10 +143,11 @@
       <div>
         <h2>For families</h2>
         <ul>
+          <li><a href="for-families.html">For sons and daughters</a></li>
           <li><a href="how-it-works.html">How it works</a></li>
           <li><a href="packages.html">Packages and pricing</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Start a conversation</a></li>
+          <li><a href="contact.html">Book a 15-minute call</a></li>
         </ul>
       </div>
       <div>

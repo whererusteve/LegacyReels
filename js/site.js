@@ -95,19 +95,30 @@
       ev.preventDefault();
       var status = form.querySelector(".form-status");
       var button = form.querySelector('button[type="submit"]');
-      function show(msg) {
+      // Shows a message, then moves to it (or to the box that needs fixing)
+      function show(msg, goTo) {
         if (!status) return;
         status.hidden = false;
         status.textContent = msg;
-        status.focus();
+        (goTo || status).focus();
       }
-      // Basic check: every required box filled in
+      // Check: every required box filled in, and any email looks like one
       var missing = Array.prototype.filter.call(form.querySelectorAll("[required]"), function (el) {
         return !el.value.trim();
       });
+      var email = form.querySelector('input[type="email"]');
+      var badEmail = email && !email.checkValidity();
+      form.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); });
       if (missing.length) {
-        show("Please fill in your name, who the story is about, and how to reach you.");
-        missing[0].focus();
+        missing.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
+        show("Please fill in " + missing.map(function (el) {
+          return el.getAttribute("data-label") || "the empty box";
+        }).join(", ") + ".", missing[0]);
+        return;
+      }
+      if (badEmail) {
+        email.setAttribute("aria-invalid", "true");
+        show("That email address doesn't look right. Please check it, or leave it blank.", email);
         return;
       }
       if (button) { button.disabled = true; }
@@ -118,7 +129,8 @@
       }).then(function (res) {
         if (res.ok) {
           form.reset();
-          show("Thank you. We have your message and will be in touch by the method you chose.");
+          form.querySelectorAll(".next-step").forEach(function (p) { p.textContent = ""; });
+          show("Thank you. We have your request and will be in touch to confirm a time.");
         } else {
           show("Sorry, something went wrong and your message was not sent. Please call 604-935-6860 or email steve@steveandrews.media.");
         }
@@ -127,6 +139,19 @@
       }).then(function () {
         if (button) { button.disabled = false; }
       });
+    });
+  });
+
+  /* 3c. "WHERE ARE YOU AT?" ------------------------------------------
+     What's happening here: each choice in the form carries a short note in
+     its data-next="..." label. When someone picks a choice, we copy that
+     note underneath, so they know what the call will cover. To change a
+     note, edit the data-next text in contact.html. */
+  document.querySelectorAll("[data-next-steps]").forEach(function (group) {
+    var out = group.querySelector(".next-step");
+    if (!out) return;
+    group.addEventListener("change", function (ev) {
+      out.textContent = ev.target.getAttribute("data-next") || "";
     });
   });
 

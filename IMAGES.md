@@ -31,7 +31,7 @@ Export at the size in the table below and keep each file under 250 KB.
 | `about-work.jpg` | behind the scenes: storyteller in an armchair, camera on tripod | face and camera screen blurred |
 | `og-share.jpg` | hands on the atlas (link preview image) | prints at the edges blurred |
 | `ask-hero.jpg` (parked page) | storyteller gesturing with both hands | face blurred |
-| `res-photos.jpg` (parked page) | old family photographs on lace | faces in every print blurred |
+| `res-photos.jpg` | old family photographs on lace | faces in every print blurred |
 
 All photos on live pages are now real. Still placeholders: the parked-page images not listed above.
 
@@ -58,7 +58,7 @@ Avoid funeral clichés (doves, sunsets, candles, lilies, sepia). Real hands, fac
 | `about-portrait.jpg` | 4:5 | 1200 x 1500 | portrait of Steve, relaxed and approachable, natural light | about.html |
 | `about-work.jpg` | 3:2 | 1800 x 1200 | Steve working on location with compact gear | about.html |
 | `care-hero.jpg` | 16:9 | 2400 x 1350 | a calm, empty care-home room or sitting area, soft light, no patients or residents visible | care-professionals.html |
-| `res-photos.jpg` | 3:2 | 1800 x 1200 | a shoebox of old family photographs, some with handwriting on the back | resources.html |
+| `res-photos.jpg` | 3:2 | 1800 x 1200 | a shoebox of old family photographs, some with handwriting on the back | for-families.html, resources.html |
 | `res-recording.jpg` | 3:2 | 1800 x 1200 | a small recording kit laid out on a table: recorder, lapel microphone, printed guide | resources.html |
 | `res-safe.jpg` | 3:2 | 1800 x 1200 | a USB keepsake and a hard drive on a shelf beside family albums | resources.html |
 | `og-share.jpg` | 1.91:1 | 1200 x 630 | share image shown when a link is posted in email or messages | index.html, how-it-works.html, what-well-ask.html, starting-the-conversation.html, packages.html, gift-certificates.html, stories.html, about.html, faq.html, contact.html, care-professionals.html, care-good-fit.html, care-settings.html, care-share.html, care-talks.html, resources.html, preparing-photos.html, recording-guide.html, keeping-your-film-safe.html, privacy.html, terms.html, accessibility.html, 404.html |
